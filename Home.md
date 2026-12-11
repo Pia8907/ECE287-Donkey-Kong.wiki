@@ -1,9 +1,25 @@
 # ECE-287-Donkey-Kong-Final-Project Wiki
-jfdfjfjfkjfjf
+Welcome to the ECE-287-Donkey-Kong-Final-Project wiki!
 
+For our final project, we made a Donkey Kong-style game using the DE1-SoC FPGA board. The main goal of the game is for the player to guide Mario from the bottom of the screen up the girders and ladders to reach the cat at the top, without getting hit by the barrels Donkey Kong throws down.
+
+This project uses VGA display (on a monitor turned sideways), finite state machines, girder and ladder collision, jumping and climbing, rolling barrels with random paths, a hammer power-up, lives/hearts, a score on the 7-segment displays, win and game over screens, and different sprites/images using ROM and .hex files.
+
+Please refer to the page sidebar for any needed resources and/or explanation of our implementation of this game.
 
 ## Project Overview
+This game was built for ECE 287: Digital Systems Design.
 
+Some of the main parts of the project include:
+
+* VGA display output
+*
+*
+*
+*
+
+
+The project runs on the DE1-SoC FPGA board and displays the game through a VGA monitor.
 
 
 ## What is the objective?
