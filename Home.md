@@ -15,7 +15,13 @@ jdjfkfjf
 
 
 ## Basic controls
-jeljkdk;d;k
+
+* Key 0 - move left
+* Key 1 - move right
+* Key 2 - Jump 
+* Key 3 - Climb 
+* SW 0 - Start/ Restart 
+
 
 
 ## Notes
