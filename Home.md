@@ -23,8 +23,11 @@ The project runs on the DE1-SoC FPGA board and displays the game through a VGA m
 
 
 ## What is the objective?
-fkfk;f;f
+The objective of our game is not difficult but fairly simple. The player controls Mario and tries to climb from the bottom of the screen to the top while avoiding barrels that Donkey Kong throws down. Mario starts at the bottom left on the lowest girder and has to walk along the sloped girder, climb the ladders, and jump over barrels to reach his lovely cat at the very top girder.
 
+If Mario gets hit by a barrel, he loses a heart and gets sent back to the start. Mario has three hearts, and when he loses all of them, the GAME OVER screen appears. If Mario reaches the cat, the YOU WIN screen immediately appears. On the journey to get to the cat, Mario can grab the hammer in the third girder to smash the barrels for a few seconds, and ge earns points for jumping over barrels (+10) and smashing them (+100). 
+
+The game keeps track of Mario, the barrels, and the Current state of the game through the top module "vga_driver_to_frame_buf.v", the barrel module "barrels.v", and the game logic.     
 
 ## How the project is organized
 This wiki is split into different pages based on the main parts of the project.
