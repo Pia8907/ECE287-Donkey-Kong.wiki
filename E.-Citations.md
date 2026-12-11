@@ -1,5 +1,5 @@
 # references, 
 # resources
 # Artificial Intelligence
-## What we did ourselves:
+## What we designed ourselves:
 ## What Claude helped with:
