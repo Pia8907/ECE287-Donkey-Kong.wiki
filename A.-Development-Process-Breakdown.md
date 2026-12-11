@@ -22,16 +22,16 @@ The barrel system uses a Finite State Machine (FSM) to control when barrels are 
 Each barrel has its own set of registers. These registers allow multiple barrels to move independently of one another. 
 
 **Register     Purpose**
-* b_on         Determines whether the barrel is active
-* b_x          Stores the barrel's horizontal position
-* b_y          Stores the barrel's vertical position
-* b_st         Stores the barrel's current movement state
-* b_dir        Determines whether the barrel moves left or right
-* b_bnc        Tracks the barrel's bouncing animation
-* b_fall       Tracks how far the barrel has fallen
-* b_tgt        Stores the destination of a ladder
-* b_type       Stores the barrel type
-* b_under      Tracks whether a barrel passed underneath Mario during a jump
+* b_on:         Determines whether the barrel is active
+* b_x:          Stores the barrel's horizontal position
+* b_y:          Stores the barrel's vertical position
+* b_st:         Stores the barrel's current movement state
+* b_dir:        Determines whether the barrel moves left or right
+* b_bnc:        Tracks the barrel's bouncing animation
+* b_fall:       Tracks how far the barrel has fallen
+* b_tgt:        Stores the destination of a ladder
+* b_type:       Stores the barrel type
+* b_under:      Tracks whether a barrel passed underneath Mario during a jump
 
 The arrays store information for all six barrel slots. The FSM uses the variable i to select which barrel it is currently working on.
 
