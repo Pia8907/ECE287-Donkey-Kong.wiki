@@ -16,7 +16,151 @@ The girders.v module controls the platforms (girders) and ladders in the game. I
 The module has two main jobs:
 * Drawing the level: Scans through the screen and determines what color each pixel should be
 * Checking positions: Determines whether a coordinate is on a girder or ladder and helps Marion and the barrels interact with the level
+
+The module also keeps track of which ladder Mario is near so the game knows when he can climb
+
+**Module Inputs and Outputs**
+The module receives the clock and reset signals, along with coordinates used to check the level. 
+
+**Main inputs**
+* clk and rst: Control the timing and rest of the module
+* q_gx and q_gy: Coordinates used to check whether a pixel is on a girder or ladder
+* m_bx and m_by: Marios position, used to determine whether he is near a ladder
+* ROTAT_CW: Controls the direction used when converting screen coordinates
+
+**Main outputs**
+* wr_addr: Memory address of the pixel being drawn
+* wr_data: Color of the pixel being drawn
+* wr_en: Enables writing the pixel to memory
+* done: Signals when the level has finished drawing
+* q_hit: Indicates whether a coordinate is on a girder
+* q_lad: Indicates whether a coordinate is on a ladder
+* q_color: Returns the color of the pixel wanted
+* lad_zone, lad_lx, lad_top, and lad_bot: Provide information about the ladder Mario is near
+* lad_mid: Indicates whether Mario is within the climbable part of a ladder, not on an unclimable broken ladder
+
+**Girder Detection**
+The band function checks whether a pixel is within a girder's thickness. Each girder is 4 pixels tall. 
+
+function band;
+    input [7:0] gy;
+    input [7:0] t;
+    begin
+        band = (gy >= t) && (gy <= t + 8'd3);
+    end
+endfunction
+
+The is_girder function checks whether a coordinate belongs to one of the platforms. It used the x-coordinate to calculate the platform's y-position.
+
+Since some platforms are slanted, their y-position changes depending on where the pixel is located. The function checks each platform and returns 1 if the coordinate is on a girder.
+
+The GAP parameter controls the spacing used in some of the platform boundaries.
+
+
+**Ladder Detection**
+The module uses several localparam values to store the positions of the ladders.
+
+Each ladder has:
+* An x-coordinate (L*_X)
+* An upper y-coordinate (L*_UT)
+* A lower y-coordinate (L*LT)
+
+The lad_px function checks whether a pixel belongs to a ladder. It checks the ladder's horizontal and vertical boundaries and determines whether the pixel should be part of the ladder's sides or rungs. 
+
+The is_ladder function combines the checks for all the ladders and returns 1 if the coordinate is on a ladder.
+
+Some ladders are broken, so they are drawn in separate sections rather than as one continuous ladder.
+
+
+**Checking Coordinates and Pixel Colors**
+The module uses three outputs to check individual coordinates:
+* q_hit: Indicates whether the coordinate is on a girder
+* q_lad: Indicates whether the coordinate is on a ladder
+* q_color: Returns the color that should be displayed at that coordinate
+
+The q_color assignment checks several objects in order:
+1. Donkey Kong
+2. Barrel
+3. Cat
+4. Girders
+5. Ladders
+6. Background 
+
+The first object that contains a non-transparent pixel determines the color. If the coordinate does not contain any of these objects, the background color goes back.
+
+The module uses three image modules to get pixel colors:
+* donkey_kong_image
+* barrel_image
+* cat_image
+
+These modules provide the image data based on the row and column coordinates.
+
+**Mario's Ladder Detection**
+
+The in_lad function checks whether Mario is close enough to a ladder to climb it. It compares Mario's position with the ladder's x-coordinate and its upper and lower boundaries.
+
+The always @(*) block checks each ladder to determine which one Mario is near.
+
+If Mario is near a ladder, the module sets:
+* lad_zone to 1
+* lad_lx to the ladder's x-coordinate
+* lad_top to the top of the climbable area
+* lad_bot to the bottom of the climbable area
+
+If Mario is not near a ladder, these values are set to zero, and lad_zone becomes 0.
+
+The lad_full register looks between complete and broken ladders. Broken ladders have a shorter climbable section. 
+
+The lad_mid output checks whether Mario is within the part of the ladder where climbing is allowed.
+
+**Screen scanning and Coordinate Conversion**
+
+The module also draws the entire level into memory when the game starts. 
+
+The mx and my registers keep track of the current pixel being drawn.
+* mx tracks the horizontal scan position
+* my tracks the vertical scan position
+
+The scan_gx and scan_gy wires convert these positions into the coordinates used by the game. 
+
+The ROTATE_CW parameter determines how the coordinates are converted. This allows the level to be drawn in the correct orientation.
+
+The module uses the same image modules and girder and ladder detection functions to determine the color of each scanned pixel. 
+
+
+**Drawing the Level**
+The final always block controls the drawing process using the clock and reset signals.
+
+When the module is reset, the scan coordinates, memory address, and output signals are set to zero.
+
+While done is 0, the module:
+1. Gets the color of the current pixel from scan_color
+2. Sends the pixel's memory address through wr_addr
+3. Sends the pixel's color through wr_data
+4. Enables writing with wr_en
+5. Increments the memory address
+
+Once my reaches 119, it resets to zero, and mx increases by one. This moves the scan to the next row.
+
+The process continues until the memory address reaches 19200, which represents all 120 x 160 pixels.
+
+At that point, wr_en is turned off and done is set to 1 to signal that the level has finished drawing. 
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
 upload imahe
+
 
 ## barrels File explained? donkey Kong 
 The barrels.v module controls the barrels in Donkey Kong. It is responsible for creating barrels, moving them across the platforms, handling collisions with Mario, and drawing and erasing the barrels on the screen.
