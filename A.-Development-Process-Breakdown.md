@@ -36,6 +36,48 @@ Each barrel has its own set of registers. These registers allow multiple barrels
 The arrays store information for all six barrel slots. The FSM uses the variable i to select which barrel it is currently working on.
 
 
+**Barrel Types**
+There are three barrel types used in the game
+
+**Type     Behavior**
+T1:  Drops vertically from Donkey Kong to the bottom platform, then rolls left
+T2:  Normal Barrel. Rolls, can take ladders, and disappears if it lands too far below Mario
+T3:  Similar to T2, but does not disappear when it lands below Mario
+
+The new_type wire determines which type of barrel will spawn.
+
+A 16-bit Linear Feedback Shift Register (LFSR) generates changing values that are used to make barrel spawning and ladder decisions somewhat random.
+
+**Barrel Movement**
+Each barrel has four possible movement states. These states determine how its position changes.
+
+**ROLL**
+When a barrel is on a platform, it moves one pixel horizontally per frame.
+* b_dir determines whether it moves left or right
+* The barrel follows the slope of the platform
+* If it reaches a ladder, it has a 1 in 4 chance of taking it
+* If it reaches the edge of a platform, it changes to the FALL state
+* After a real landing, it bounces before continuing to roll
+
+**FALL**
+When a barrel is no longer on a platform, it falls vertically.
+
+The b_fall register tracks how far it has fallen so the system can tell the difference between following the slope of a girder and falling off a platform. 
+
+If the barrel lands after falling at least BIG_FALL pixels, it changes directions and starts bouncing. 
+
+**LADDER**
+When a barrel takes a ladder, it moves straight down through the girders.
+
+The b_tgt register stores the vertical position where the barrel should reach the next girder. Once it reaches that position, it returns to the ROLL state and changes directions.
+
+**DROP**
+The DROP state makes a barrel fall straight down through the girders. 
+
+Type 1 barrels use this state when they first spawn in the game. Once they reach the bottom girder, they change to ROLL and move left.
+
+Other barrels can enter this state if they land too far below Mario. They continue falling until they leave the screen.
+
 
 
 
