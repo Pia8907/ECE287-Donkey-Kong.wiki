@@ -5,13 +5,20 @@ include over all games fSM
 
 ## Mario File 
 expalined 
+upload video 
+(maybe include LED lights or have a separate section)
 
 ## Girders/ ladders file 
-
+upload imahe
 
 ## barrels File explained? donkey Kong 
-
+upload video 
 ## hammer explained 
+upload video 
+
+## Heart files
+upload video 
+
 
 ## Debugging 
 
