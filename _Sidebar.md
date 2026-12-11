@@ -1,6 +1,5 @@
 ### Pages
-
-* [[Home]]
-* [[Development Process Breakdown]]
-* [[Demo Videos]]
-* [[Citations]]
+# [[Home]]
+# [[Development Process Breakdown]]
+# [[Demo Videos]]
+# [[Citations]]
