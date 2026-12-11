@@ -9,6 +9,13 @@ upload video
 (maybe include LED lights or have a separate section)
 
 ## Girders/ ladders file 
+
+**Overview**
+The girders.v module controls the platforms (girders) and ladders in the game. It also handles drawing the background and several game objects, including Donkey Kong, the barrels, and the cat.
+
+The module has two main jobs:
+* Drawing the level: Scans through the screen and determines what color each pixel should be
+* Checking positions: Determines whether a coordinate is on a girder or ladder and helps Marion and the barrels interact with the level
 upload imahe
 
 ## barrels File explained? donkey Kong 
