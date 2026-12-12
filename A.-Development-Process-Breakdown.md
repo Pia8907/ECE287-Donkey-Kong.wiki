@@ -1,7 +1,8 @@
 Welcome to a breakdown of a Donkey Kong Final Project ECE 287: Digital Systems Design at Miami University in Oxford, OH.
 
 ## What is Donkey Kong (Game Overview) 
-Include our overall game FSM
+
+![alt](<img width="1640" height="1248" alt="Screenshot 2026-12-07 at 8 23 54 PM" src="https://github.com/user-attachments/assets/d18ba5e7-8cc2-47f8-9cf8-afafb6bce96d" />)
 
 ## Mario File 
 expalined 
