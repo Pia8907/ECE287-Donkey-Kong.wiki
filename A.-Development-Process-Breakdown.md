@@ -352,7 +352,11 @@ The main FSM helped organize these operations by giving each part of the game it
 
 The final project was a working Donkey Kong style game created using Verilog on the FPGA. The game included Mario movement, jumping, climbing ladders, moving barrels, a hammer, a scoring system, and three lives. 
 
-T
+The project brought together several different modules that each controlled a specific part of the game. The main module connected everything and used a finite state machine to control the order of operations. 
+
+The goal of the game is to avoid the barrels, collect the hammer to smash them, and make it to the cat at the top of the screen. Mario can earn points by jumping over barrels or smashing them with the hammer. If Mario loses all three lives, the Game Over screen appears. Reaching the car displays the You Win screen.
+
+Overall, this project helped us practice writing Verilog, designing finite state machines, working with VGA graphics, and connecting multiple modules to create a working game. 
 Link the final demo/ picture  
 
 
