@@ -11,9 +11,23 @@ Donkey Kong is a classic arcade game released by Nintendo in 1981. The player co
 5. **Score System:** Mario earns points for jumping over barrels (+10) and smashing them (+100). Points show up on the 7-segment display. 
 6. **Final Conditions:** The level is won when Mario reaches his cat, and the game-over end screen appears when Mario runs out of his three lives.   
 
+** Finite State Machine
 
+The whole game is controlled by a "Main FSM" in the top module of the "vga_driver_to_frame_buf.v". It runs every frame, about 60 times a second, during the short clank time after the monitor finishes drawing the screen. Every frame follows the same steps:
 
-   
+1. **Wait:** Wait for the screen to finish a frame 
+2. **Erase:** Paint the background over Mario, the hammer, and the barrels where they were last frame.  
+3. **Move:** Check the buttons and collisions, then move Mario and the barrels. 
+4. **Draw:** Draw the barrels, then Mario and the hammer on top, then the hearts.
+
+Erasing everything first and drawing everything after means nothing leaves a trail or a hole in anything else.
+
+-**SW0 (start/restart):** Reset everything, Mario goes back to the start, lives go back to 3, the score goes back to 0, and the level, including the girders, ladders, Donkey Kong, and the cta are drawn onto the frame before the game begins.
+-**Mario driver:** Reads KEY0-KEY3 and decides Mario's move; walking, jumpung, gravity, and climbling ladders. It asks the girders/ladder logic whether there's a girder under him, a wall beside him, or a ladder he can climb. The hammer logic is picked up by walking into it and lasts 7 seconds, and while Mario holds it, he cannot jump or climb.
+-**Barrels Logic:** Has its own FSM that the Main FSM hands control to twice each frame, once to erase the barrels and once to move and draw them. Each barrel rolls along girders, falls off the edges, bounces, and sometimes goes down ladders, using the girder logic to know where the girders are. It reports when a barrel hits Mario, when Mario jumps over one (+10), and when the hammer smashes one (+100). 
+-**Game Logic:** Keeps track of lives, score, and win. A barrel hit costs a heart and sends Mario back to the start. Reaching the cat sets win. When lives reach 0 or Mario wins, the Main FSM switches to the end screen and holds it until SW0 restarts the game.
+-**Drawing Path:** The sprite images and the YOU WIN / GAME OVER pictures give the pixel colors. The "write_port mux" lets only one part write at a time into the draw frame (120 x 160 pixels). The "frame driver" copies it into a "double buffer," and the "VGA driver" sends it to the monitor at 640 x 480, with each game pixel shown as 4 x4 blocks. 
+
 <img width="1500" height="700" alt="Screenshot 2026-12-07 at 8 23 54 PM" src="https://github.com/user-attachments/assets/5f029f81-4cbb-4c34-8318-e63a78f61992" />
 Figure 1. Overall Finite State Machine Diagram
 
