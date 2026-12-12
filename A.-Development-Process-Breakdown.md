@@ -206,17 +206,6 @@ At that point, wr_en is turned off and done is set to 1 to signal that the level
 
 
 
-
-
-
-
-
-
-
-
-
-upload video?/picture?/code? 
-
 ## Barrel Logic
 The barrels.v module controls the barrels in Donkey Kong. It is responsible for creating barrels, moving them across the platforms, handling collisions with Mario, and drawing and erasing the barrels on the screen.
 
@@ -287,7 +276,6 @@ Other barrels can enter this state if they land too far below Mario. They contin
 
 
 
-upload video?/picture?/code? 
 ## Score Logic 
 The score system keeps track of points earned while playing the game. There are two ways to earn points
 * +10 points: Mario jumps over a barrel
@@ -303,7 +291,6 @@ The maximum score is 9990. The score resets to 0000 when the game is reset.
 
 
 
-upload video?/picture?/code? 
 ## Hammer Logic
 
 The hammer gives Mario a temporary way to destroy barrels instead of avoiding them. 
@@ -332,7 +319,7 @@ else if (ham_time != 10'd0)
     ham_time <= ham_time - 10'd1;
 
 
-upload video?/picture?/code? 
+
 
 ## Heart/Lives Logic
 
@@ -358,7 +345,6 @@ begin
 end
 
 
-upload video?/picture?/code? 
 
 ## Debugging 
 
