@@ -294,15 +294,48 @@ The ham_present register keeps track of whether the hammer is still waiting to b
 
 After the timer runs out, the hammer disappears. If Mario loses a life or the game resets, the hammer returns to its original position.
 
+if (ham_present &&
+    ((bx > HAM_X) ? (bx - HAM_X) : (HAM_X - bx)) < 8'd6 &&
+    ((by > HAM_Y) ? (by - HAM_Y) : (HAM_Y - by)) < 8'd6)
+begin
+    ham_present <= 1'b0;
+    ham_time <= HAMMER_FRAMES;
+end
+else if (ham_time != 10'd0)
+    ham_time <= ham_time - 10'd1;
 
 
 upload video?/picture?/code? 
 
 ## Heart/Lives Logic
+
+The game starts with three lives, which are displayed as three hearts in the top-right corner ofthe screen.
+
+Whenever a barrel hits Mario, he loses one heart and is sent back to his starting position. The barrels are also cleared from the screen, and the hammer returns to its original position. 
+
+The lives register keeps track of how many lives Mario has left. The barrel_hit signal from barrels.v tells the main module when Mario has been hit.
+
+The respawn signal tells the barrels module to clear all active barrels after Mario loses a life.
+
+The heart_image module provides the images used to draw each heart. The HEARTS state in the main FSM redraws all three heart positions after each frame. If Mario loses a life, the heart at the very right disappears first. 
+
+When lives reaches zero, the game_over signal becomes active. The game then displays the Game Over screen and stops until the board is reset.
+
+
+if (barrel_hit && !game_over)
+begin
+    lives <= lives - 2'd1;
+    respawn <= 1'b1;
+    bx <= START_X;
+    by <= START_Y;
+end
+
+
 upload video?/picture?/code? 
 
-
 ## Debugging 
+
+One of the biggest challenges in this project was getting all of the different parts of the game to work together. Mario, the barrels, girders, ladders, hammer, and the hearts all use the same screen and memory, so the timing and order of drawing were important.
 
 ## Final Project/Conclusion 
 Link the final demo/ picture  
