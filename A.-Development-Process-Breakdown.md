@@ -29,7 +29,7 @@ Erasing everything first and drawing everything after means nothing leaves a tra
 - **Drawing Path:** The sprite images and the YOU WIN / GAME OVER pictures give the pixel colors. The "write_port mux" lets only one part write at a time into the draw frame (120 x 160 pixels). The "frame driver" copies it into a "double buffer," and the "VGA driver" sends it to the monitor at 640 x 480, with each game pixel shown as 4 x4 blocks. 
 
 <img width="1500" height="700" alt="Screenshot 2026-12-07 at 8 23 54 PM" src="https://github.com/user-attachments/assets/5f029f81-4cbb-4c34-8318-e63a78f61992" />
-Figure 1. Overall Finite State Machine Diagram
+Figure A1. Overall Finite State Machine Diagram
 
 
 ## Mario Logic
