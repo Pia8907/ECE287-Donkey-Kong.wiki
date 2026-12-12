@@ -292,7 +292,7 @@ The score is displayed on HEX3 through HEX0. The seg7 function converts each num
 
 The maximum score is 9990. The score resets to 0000 when the game is reset. 
 
-
+[Score on 7 segment display](https://youtube.com/shorts/oahN7j1BDhI?si=fY2_KdyfsO271-Wn)
 
 ## Hammer Logic
 
