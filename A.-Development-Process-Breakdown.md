@@ -33,9 +33,36 @@ Figure A1. Overall Finite State Machine Diagram
 
 
 ## Mario Logic
-explained 
-upload video?/picture?/code? 
-(maybe include LED lights or have a separate section)
+Mario is controlled using the push buttons on the FPGA board. The buttons allow Mario to move left and right, jump, and climb ladders. His position is stored using bx and by, which represent his x and y coordinates on the screen.
+
+The controls are: 
+* KEY[0]: Move right
+* KEY[1]: Move left
+* KEY[2]: Jump
+* KEY[3]: Climb up or down ladders
+
+The buttons are active low, meaning a button is pressed when its value is 0.
+
+Mario can move left and right across the girders. The game checks for collisions before allowing him to move, which prevents him from walking through walls or getting stuck inside the platforms. When Mario reaches a sloped section, he can move up or down to follow the shape of the girder.
+
+**Jumping:** Mario can jump by pressing KEY[2] while standing on a girder. He moves upward for 8 frames, stays near the top for 6 frames, and then falls back down. Mario can still move left and right while jumping.
+
+**Climbing:**: Matio can climb ladders using KEY[3]. He must be standing on the ground or already on a ladder to start climbing. The direction depends on where he is on the ladder. At the bottom, he climbs up, and at the top, he climbs down. In the middle, pressing the button again changes his direction.
+
+Mario also changes which direction he faces depending on whether he is moving left or right. His sprite is flipped horizontally so that he faces the correct direction
+
+**LED Indicators**
+The red LEDs on the FPGA board are used to show Mario's position and help detect colisions during the game.
+
+* LEDR[7:0]: Displays Mario's current x-coordinate (bx). As Mario moves left or right, the LEDs change to show his position
+* LEDR[9]: Turns on when a barrel hits Mario (barrel_hit)
+* LEDR[8]: Is always off
+
+The LEDs were helpful during testing because they allowed us to see Mario's horizontal position and tell when a barrel collision happened. 
+
+// LEDR9 = a barrel is touching Mario, LEDR7..0 = Mario's x
+assign LEDR = {barrel_hit, 1'b0, bx};
+
 
 ## Girders/Ladders Logic 
 
