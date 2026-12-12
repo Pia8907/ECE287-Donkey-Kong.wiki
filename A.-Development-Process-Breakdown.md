@@ -169,7 +169,7 @@ The lad_full register looks between complete and broken ladders. Broken ladders 
 
 The lad_mid output checks whether Mario is within the part of the ladder where climbing is allowed.
 
-[[text](url)](https://youtube.com/shorts/xa1itDMSizU)
+[Mario Using the Ladders:](https://youtube.com/shorts/xa1itDMSizU)
 
 **Screen scanning and Coordinate Conversion**
 
