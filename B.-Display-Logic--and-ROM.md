@@ -53,11 +53,27 @@ Figure B10. Design of a barrel stack
 
 ## Hammer
 
-The hammer is an 8x8 sprite stored in "hammer_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. It is instantiated in the top module "vga_driver_to_frame_buf.v" (Figure B11). Each frame, the main FSM erases the hammer from its last position  
+The hammer is an 8x8 sprite stored in "hammer_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. It is instantiated in the top module "vga_driver_to_frame_buf.v" (Figure B11). Each frame, the main FSM erases the hammer from its last position "HAM_ERASE" and draws it at its new position "HAM_DRAW", one pixel per clock using "cnt" (0-630. When Mario swings it out in front of him, "hm_row" and "hm_col" turn the image 90 degrees so the hammer's head points the way he's facing. 
+
+Figure B11. Instance of the hammer in the top module
+
+Figure B12. Design of the hammer
 
 ## Hearts
-Upload drawing image 
+
+The heart is an 8x8 sprite stored in "heart_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. It is instantiated once in the top module "vga_driver_to_frame_buf.v" (Figure B13) and used for all 3 hearts. Each frame, the "HEARTS" state redraws the 3 heart spots at the top right of the screen using a counter (`hcnt`, 0–191). Each heart that Mario still has is drawn, and each lost heart is drawn as background. 
+
+Figure B13. Instance of the heart in the top module
+
+Figure B14. Design of the heart
+
 ## Cat
+
+The cat is an 8x8 sprite stored in "cat_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. It is he goal of the game; when Mario touches it, the YOU WIN screen appears. Like Donkey Kong, it doesn't move, so it is instantiated twice in "girders.v" (Figure B.15). "cat_scan" draws it when the level is drawn after reset, and the "cat_q" repaints it when Mario walks in front of it. It sits on the very top girder at x = 52-59, y= 16-23 ("CAT_X", "CAT_Y).
+
+Figure B15. Instance of cat in girders,v
+
+Figure B16. Cat Image
 
 # ROM Usage 
 
