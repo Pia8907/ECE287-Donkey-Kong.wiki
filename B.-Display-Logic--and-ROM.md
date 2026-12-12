@@ -43,9 +43,18 @@ Figure B8. Design of a barrel
 
 ## Barrel Stack
 
-The barrel stack
+The barrel stack is 
+
+The barrel stack is a 16x16 sprite of 4 barrels stored in "barrel_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. It is instantiated in "barrels.v" (Figure B9). "bs_scan" draws it when the level is drawn after reset, and the "bs_q" repaints it when Mario or a barrel passes in front of it. It sits next to Donkey Kong at x= 0-15, y= 28-43 ("BS_X", "BS_Y).
+
+Figure B9. Instance of barrel stack in girders.v
+
+Figure B10. Design of a barrel stack
+
 ## Hammer
-Upload drawing image 
+
+The hammer is an 8x8 sprite stored in "hammer_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. It is instantiated in the top module "vga_driver_to_frame_buf.v" (Figure B11). Each frame, the main FSM erases the hammer from its last position  
+
 ## Hearts
 Upload drawing image 
 ## Cat
