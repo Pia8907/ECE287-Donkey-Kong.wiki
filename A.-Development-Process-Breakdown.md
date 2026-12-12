@@ -2,7 +2,8 @@ Welcome to a breakdown of a Donkey Kong Final Project ECE 287: Digital Systems D
 
 ## What is Donkey Kong (Game Overview) 
 
-![alt](<img width="1640" height="1248" alt="Screenshot 2026-12-07 at 8 23 54 PM" src="https://github.com/user-attachments/assets/d18ba5e7-8cc2-47f8-9cf8-afafb6bce96d" />)
+<img width="1640" height="1248" alt="Screenshot 2026-12-07 at 8 23 54 PM" src="https://github.com/user-attachments/assets/5f029f81-4cbb-4c34-8318-e63a78f61992" />
+
 
 ## Mario File 
 expalined 
