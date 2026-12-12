@@ -21,6 +21,7 @@ Make sure all of the Verilog files and other project files are included in the p
 5. Check the Program/Configure box and click Start
 
 **Run the Game**
+
 Once programming is complete, the game should appear on the VGA display. Use the switches and pushbuttons on the DE1-SoC board to reset and play the game.    
 
 
