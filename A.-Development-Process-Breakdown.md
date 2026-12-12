@@ -19,8 +19,8 @@ Figure 1. Overall Finite State Machine Diagram
 
 
 ## Mario Logic
-expalined 
-upload video 
+explained 
+upload video?/picture?/code? 
 (maybe include LED lights or have a separate section)
 
 ## Girders/Ladders Logic 
@@ -174,8 +174,7 @@ At that point, wr_en is turned off and done is set to 1 to signal that the level
 
 
 
-upload image
-
+upload video?/picture?/code? 
 
 ## Barrel Logic
 The barrels.v module controls the barrels in Donkey Kong. It is responsible for creating barrels, moving them across the platforms, handling collisions with Mario, and drawing and erasing the barrels on the screen.
@@ -247,20 +246,19 @@ Other barrels can enter this state if they land too far below Mario. They contin
 
 
 
-upload video
+upload video?/picture?/code? 
 ## Score Logic 
-
-upload video
+upload video?/picture?/code? 
 ## Hammer Logic
-upload video 
+upload video?/picture?/code? 
 
 ## Heart/Lives Logic
-upload video 
+upload video?/picture?/code? 
 
 
 ## Debugging 
 
 ## Final Project/Conclusion 
-
+Link the final demo/ picture  
 
 
