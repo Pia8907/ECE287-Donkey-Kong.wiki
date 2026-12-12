@@ -80,8 +80,24 @@ Figure B16. Cat Image
 The YOU WIN and GAME OVER screens are full 120X160 pictures, too big for a case statement. Each pixel was snapped to one of the picture's few colors and saved as a small color number in a ".hex" file, which ROM loads with "$readmemh".
 
 ## YOU WIN Screen
-upload video 
+
+When Mario reaches the cat at the top of the level, the whole screen is replaced with a full 120x160 **YOU WIN** picture, and the game stops on that screen until it is restarted with SW0.
+
+### How the picture is stored
+
+The picture is 19,200 pixels, too big for a case statement, so it is stored in a **ROM** "you_win_image.v". It only uses 5 colors: brown, gold, black, red, and white, so each pixel is saved as a 3-bit color number in "you_win.hex". The ROM loads the file with "$readmemh" and turns each color number back into a 24-bit color with a small case statement. The pixels are stored in the same order as the frame memory, already rotated for the sideways monitor. The YOU WIN ROM is instantiated in the top module "vga_driver_to_frame_buf.v"(Figure B.17). 
+
+### Where it is activated 
+
+1. **Reaching the cat sets "won", ERASE state. Once per frame, the game checks whether Mario is within 6 pixels of the cat. If he is, "won" is set to 1:
+
+2. **The FSM goes to the end screen WAIT_FRAME state. At the start of the next frame, if "won: is 1, the main FSM goes to END_DRAW instead if continuing the game: 
+
+3. **The picture is copied to the screen END_DRAW state. END_DRAW copies the picture into the frame memory one pixel per clock, using "waddr" to count through all 19,200 pixels; because "won" is 1, it uses the YOU WIN colors:
+
+The ROM answers one clock late, so each clock writes the pixel that was asked for the clock before "waddr - 1". When all pixels are copied, the FSM moves to END_HOLD and keeps the screen up. 
+
+###Restarting 
+The score stays on the 7-segment displays. To play again, flip SWO down and back up. This resets "won" to 0 and restarts the game. 
 
 ## GAME OVER Screens
-
-upload video 
