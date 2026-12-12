@@ -44,8 +44,9 @@ Figure B6. Second Donkey Kong drawing (Final Design)
 ## Barrel 
 
 The rolling barrel is an 8x8 sprite stored in "barrel_side_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. It is instantiated in "barrels.v" (Figure B7). Each frame, the barrel module draws every active barrel one pixel per clock using a counter ("p", 0-63) that walks through the barrel's 8x8 box. While a barrel is rolling, the image is flipped upside down every 4 frames so it looks like it's spinning. 
-
+<img width="356" height="97" alt="Screenshot 2026-12-12 023845" src="https://github.com/user-attachments/assets/d544dc8d-64db-49e2-882b-11e107511177" />
 Figure B7. Instance of barrel in barrels.v
+<img width="367" height="393" alt="IMG_3325" src="https://github.com/user-attachments/assets/a4590430-702e-4a1d-9b1f-d75ec1667603" />
 
 Figure B8. Design of a barrel 
 
