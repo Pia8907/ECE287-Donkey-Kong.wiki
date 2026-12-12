@@ -11,7 +11,7 @@ expalined
 upload video 
 (maybe include LED lights or have a separate section)
 
-## Girders/ ladders Logic 
+## Girders/Ladders Logic 
 
 **Overview**
 The girders.v module controls the platforms (girders) and ladders in the game. It also handles drawing the background and several game objects, including Donkey Kong, the barrels, and the cat.
