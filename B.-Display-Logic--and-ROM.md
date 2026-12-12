@@ -89,11 +89,11 @@ The picture is 19,200 pixels, too big for a case statement, so it is stored in a
 
 ### Where it is activated 
 
-1. **Reaching the cat sets "won", ERASE state. Once per frame, the game checks whether Mario is within 6 pixels of the cat. If he is, "won" is set to 1:
+1. Reaching the cat sets "won", ERASE state. Once per frame, the game checks whether Mario is within 6 pixels of the cat. If he is, "won" is set to 1:
 
-2. **The FSM goes to the end screen WAIT_FRAME state. At the start of the next frame, if "won: is 1, the main FSM goes to END_DRAW instead if continuing the game: 
+2. The FSM goes to the end screen WAIT_FRAME state. At the start of the next frame, if "won: is 1, the main FSM goes to END_DRAW instead if continuing the game: 
 
-3. **The picture is copied to the screen END_DRAW state. END_DRAW copies the picture into the frame memory one pixel per clock, using "waddr" to count through all 19,200 pixels; because "won" is 1, it uses the YOU WIN colors:
+3. The picture is copied to the screen END_DRAW state. END_DRAW copies the picture into the frame memory one pixel per clock, using "waddr" to count through all 19,200 pixels; because "won" is 1, it uses the YOU WIN colors:
 
 The ROM answers one clock late, so each clock writes the pixel that was asked for the clock before "waddr - 1". When all pixels are copied, the FSM moves to END_HOLD and keeps the screen up. 
 
