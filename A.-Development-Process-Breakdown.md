@@ -1,7 +1,8 @@
-Welcome to a breakdown of a Donkey Kong Final Project ECE 287: Digital Systems Design at Miami University in Oxford, OH.
+Welcome to a breakdown of a Donkey Kong Final Project for ECE 287: Digital Systems Design at Miami University in Oxford, OH.
 
 ## What is Donkey Kong (Game Overview) 
 
+Donkey Kong is a classic arcade game released by Nintendo in 1981. The player  
 <img width="1500" height="700" alt="Screenshot 2026-12-07 at 8 23 54 PM" src="https://github.com/user-attachments/assets/5f029f81-4cbb-4c34-8318-e63a78f61992" />
 Figure 1. Overall Finite State Machine Diagram
 
