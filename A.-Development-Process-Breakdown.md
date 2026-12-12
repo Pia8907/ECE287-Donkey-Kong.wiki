@@ -3,14 +3,15 @@ Welcome to a breakdown of a Donkey Kong Final Project ECE 287: Digital Systems D
 ## What is Donkey Kong (Game Overview) 
 
 <img width="1500" height="700" alt="Screenshot 2026-12-07 at 8 23 54 PM" src="https://github.com/user-attachments/assets/5f029f81-4cbb-4c34-8318-e63a78f61992" />
+Figure 1. Overall Finite State Machine Diagram
 
 
-## Mario File 
+## Mario Logic
 expalined 
 upload video 
 (maybe include LED lights or have a separate section)
 
-## Girders/ ladders file 
+## Girders/ ladders Logic 
 
 **Overview**
 The girders.v module controls the platforms (girders) and ladders in the game. It also handles drawing the background and several game objects, including Donkey Kong, the barrels, and the cat.
@@ -88,7 +89,7 @@ The q_color assignment checks several objects in order:
 5. Ladders
 6. Background 
 
-The first object that contains a non-transparent pixel determines the color. If the coordinate does not contain any of these objects, the background color goes back.
+The first object that contains a non-transparent pixel determines the color. If the coordinate does not contain any of these objects, the background color is used.
 
 The module uses three image modules to get pixel colors:
 * donkey_kong_image
@@ -161,10 +162,10 @@ At that point, wr_en is turned off and done is set to 1 to signal that the level
 
 
 
-upload imahe
+upload image
 
 
-## barrels File explained? donkey Kong 
+## Barrel Logic
 The barrels.v module controls the barrels in Donkey Kong. It is responsible for creating barrels, moving them across the platforms, handling collisions with Mario, and drawing and erasing the barrels on the screen.
 
 The module can have up to six barrels on the screen at once. Each barrel has its own set of registers that store its position, movement direction, state, and type. 
@@ -235,10 +236,10 @@ Other barrels can enter this state if they land too far below Mario. They contin
 
 
 upload video 
-## hammer explained 
+## Hammer Logic
 upload video 
 
-## Heart files
+## Heart/Lives Logic
 upload video 
 
 
