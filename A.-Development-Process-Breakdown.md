@@ -262,8 +262,24 @@ Other barrels can enter this state if they land too far below Mario. They contin
 
 upload video?/picture?/code? 
 ## Score Logic 
+The score system keeps track of points earned while playing the game. There are two ways to earn points
+* +10 points: Mario jumps over a barrel
+* +100 points: Mario uses the hammer to smash a barrel
+
+The score_tick and smash_tick signals come from barrels.v. When either signal is activated, the score increases by the correct amount.
+
+The score is stored using BCD (Binary Coded Decimal), with separate registers for the tens, hundreds, and thousands digits. This makes it easier to display the score on the FPGA's seven-segment displays.
+
+The score is displayed on HEX3 through HEX0. The seg7 function converts each number into the correct seven-segment display pattern. The one digit is always zero because all points are awarded in increments of 10.
+
+The maximum score is 9990. The score resets to 0000 when the game is reset. 
+
+
+
 upload video?/picture?/code? 
 ## Hammer Logic
+
+The 
 upload video?/picture?/code? 
 
 ## Heart/Lives Logic
