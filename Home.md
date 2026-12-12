@@ -13,14 +13,19 @@ This game was built for ECE 287: Digital Systems Design.
 Some of the main parts of the project include:
 
 * VGA display output
-*
-*
-*
-*
-
+* Sloped girders and ladders
+* KEY Buttons (walk, climb, jump)
+* Gravity, jumping, and ladder climbing
+* Moving obstacles; rolling barrels
+* Collision detection
+* Hammer power-up; that smashes barrels
+* Heart system 
+* Score on the 7-segment display
+* Win and game over screens
+* Sprite ROMS written as case statements to display graphics
+* Finite State Machine for the game loop and the barrels 
 
 The project runs on the DE1-SoC FPGA board and displays the game through a VGA monitor.
-
 
 ## What is the objective?
 The objective of our game is not difficult but fairly simple. The player controls Mario and tries to climb from the bottom of the screen to the top while avoiding barrels that Donkey Kong throws down. Mario starts at the bottom left on the lowest girder and has to walk along the sloped girder, climb the ladders, and jump over barrels to reach his lovely cat at the very top girder.
@@ -47,7 +52,10 @@ This wiki is split into different pages based on the main parts of the project.
 * Key 3 - Climb. Press it at the bottom of a ladder to go up, at the top to go down, and mid-ladder to reverse direction.
 * SW 0 - Start/Restart. Flip it up to start; flip it down and back up to restart.
 
-
-
 ## Notes
-lkjdljd;d;
+
+Throughout this project, there was a good amount of debugging and figuring out how each module should tie together. Some parts worked right away, and other parts took a lot more testing, like getting Mario to line up on the monitor sideways, making Mario be able to walk smoothly on the sloped girders and climb the ladders.
+
+The barrels were the hardest part of the project. Each barrel has to roll, follow the slopes, fall off the ends of the girders, bounce, and sometimes go down ladders, and up to 6 of them can be on screen at once. The barrel module and the main game loop also have to take turns writing on the screen, so their timing had to be planned carefully.
+
+The game is functional, but not perfect. Only some of the original arcade barrel types are included; like the diagonal barrel is not. Also elements like no beginning animation with Donkey Kong climbing up the ladders. Also no fire pits, so barrels will not fall into the fire and turn into fireballs. In a few spots in our game, the girder above is low enough that Mario can't jump high enough to clear a barrel, making jumping a little challenging. The red LEDs also still show Mario's x position, which we used for debugging.
