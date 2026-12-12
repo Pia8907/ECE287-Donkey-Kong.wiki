@@ -276,7 +276,7 @@ Type 1 barrels use this state when they first spawn in the game. Once they reach
 
 Other barrels can enter this state if they land too far below Mario. They continue falling until they leave the screen.
 
-
+[Barrels Moving](https://youtube.com/shorts/G4Wlr5M48DM)
 
 
 ## Score Logic 
