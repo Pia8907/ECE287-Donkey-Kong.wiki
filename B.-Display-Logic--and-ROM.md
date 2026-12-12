@@ -19,12 +19,31 @@ We created many different Mario designs in Piskel. Below are the ones we were de
 Figure B2. First Mario character drawing 
 <img width="600" height="500" alt="IMG_2863" src="https://github.com/user-attachments/assets/3cda3dc6-9aa8-4403-807a-12b966c32b74" />
 
-Figure B3. Second Mario character drawing (Our final design) 
+Figure B3. Second Mario character drawing (Our Final design) 
 
 ## Donkey Kong 
-upload darwing image 
+
+Donkey Kong is a 16x16 sprite stored in "donkey_kong_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. He doesn't move, so he isn't drawn by the main FSM. Instead, he is instantiated twice in "girders.v" (Figure B4). Donkey Kong sits on the top girder at x= 16-31, y= 28-43 ("DK_X", "DK_Y).
+
+1. **dk_scan:** Used when the level is drawn after reset, to paint Donkey Kong into the frame along with the girders and ladders. 
+2. **dk_q:** Used to repaint Donkey Kong whenever Mario or a barrel passes in front of him and is erased, so no hole is behind 
+
+Figure B4. Instance of Mario in girders.v
+We created many different Donkey Kong designs in Piskel. Below are the ones we were deciding between when creating our official Donkey Kong character:
+Figure B5. First Donkey Kong drawing
+Figure B6. Second Donkey Kong drawing (Final Design) 
+
 ## Barrel 
+
+The rolling barrel is an 8x8 sprite stored in "barrel_side_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. It is instantiated in "barrels.v" (Figure B7). Each frame, the barrel module draws every active barrel one pixel per clock using a counter ("p", 0-63) that walks through the barrel's 8x8 box. While a barrel is rolling, the image is flipped upside down every 4 frames so it looks like it's spinning. 
+
+Figure B7. Instance of barrel in barrels.v
+
+Figure B8. Design of a barrel 
+
 ## Barrel Stack
+
+The barrel stack
 ## Hammer
 Upload drawing image 
 ## Hearts
