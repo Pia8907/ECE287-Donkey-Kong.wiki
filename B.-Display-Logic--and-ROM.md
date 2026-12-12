@@ -100,7 +100,7 @@ Figure B16. Cat Image
 
 # ROM Usage 
 
-The YOU WIN and GAME OVER screens are full 120X160 pictures, too big for a case statement. Each pixel was snapped to one of the picture's few colors and saved as a small color number in a ".hex" file, which ROM loads with "$readmemh".
+The YOU WIN and GAME OVER screens are full 120 x 160 pictures; we drew them in Piskel as well. They were too big for a case statement. Each pixel was snapped to one of the picture's few colors and saved as a small color number in a ".hex" file, which ROM loads with "$readmemh".
 
 ## YOU WIN Screen
 
@@ -110,18 +110,33 @@ When Mario reaches the cat at the top of the level, the whole screen is replaced
 
 The picture is 19,200 pixels, too big for a case statement, so it is stored in a **ROM** "you_win_image.v". It only uses 5 colors: brown, gold, black, red, and white, so each pixel is saved as a 3-bit color number in "you_win.hex". The ROM loads the file with "$readmemh" and turns each color number back into a 24-bit color with a small case statement. The pixels are stored in the same order as the frame memory, already rotated for the sideways monitor. The YOU WIN ROM is instantiated in the top module "vga_driver_to_frame_buf.v"(Figure B.17). 
 
+<img width="462" height="80" alt="Screenshot 2026-12-12 030015" src="https://github.com/user-attachments/assets/1244747a-d234-47ca-9855-448e20c10a0c" />
+
+Figure B17. Instance in top module
+
 ### Where it is activated 
 
 1. Reaching the cat sets "won" and the ERASE state. Once per frame, the game checks whether Mario is within 6 pixels of the cat. If he is, "won" is set to 1:
 
+<img width="551" height="65" alt="Screenshot 2026-12-12 030214" src="https://github.com/user-attachments/assets/72efd407-d0e4-4b74-a1a5-dc9818d94360" />
+
+Figure B18. Win check in the ERASE state
 2. The FSM goes to the end screen WAIT_FRAME state. At the start of the next frame, if "won: is 1, the main FSM goes to END_DRAW instead of continuing the game: 
 
+<img width="372" height="59" alt="Screenshot 2026-12-12 030346" src="https://github.com/user-attachments/assets/368f47e3-4f1b-4615-8cf7-002cd38412a3" />
+
+Figure B19. Switching to the end screen in WAIT_FRAME
 3. The picture is copied to the screen in the END_DRAW state. END_DRAW copies the picture into the frame memory one pixel per clock, using "waddr" to count through all 19,200 pixels; because "won" is 1, it uses the YOU WIN colors:
 
+<img width="407" height="19" alt="Screenshot 2026-12-12 030443" src="https://github.com/user-attachments/assets/7b4af870-a8fd-4f25-bd98-d3b762889082" />
+
+Figure B20. Choosing the YOU WIN picture in END_DRAW 
 The ROM answers one clock late, so each clock writes the pixel that was asked for the clock before "waddr - 1". When all pixels are copied, the FSM moves to END_HOLD and keeps the screen up. 
 
 ### Restarting 
 The score stays on the 7-segment displays. To play again, flip SWO down and back up. This resets "won" to 0 and restarts the game. 
+
+[You Win Screen Video](https://youtube.com/shorts/I38Di5kvAEY?si=nXWss9uuzMH9zVSD) 
 
 ## GAME OVER Screens
 
