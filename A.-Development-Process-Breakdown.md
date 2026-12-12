@@ -279,7 +279,23 @@ The maximum score is 9990. The score resets to 0000 when the game is reset.
 upload video?/picture?/code? 
 ## Hammer Logic
 
-The 
+The hammer gives Mario a temporary way to destroy barrels instead of avoiding them. 
+
+The hammer starts on the third girder at a set location. When Mario walks close enough to it, he automatically picks it up. The hammer then stays with Mario for 420 frames, which is approximately 7 seconds.
+
+While Mario is holding the hammer:
+* The hammer moves with Mario
+* It switches between being held above his head and being swung in front of him
+* The swing changes every 8 frames
+* Any barrel that touches Mario or the hammer is destroyed and adds 100 points to the score
+* Mario cannot jump or climb while holding the hammer
+
+The ham_present register keeps track of whether the hammer is still waiting to be picked up. The ham_time register counts down how much time Mario has left to use it. The ham_x and ham_y wires determine where the hammer should be drawn.
+
+After the timer runs out, the hammer disappears. If Mario loses a life or the game resets, the hammer returns to its original position.
+
+
+
 upload video?/picture?/code? 
 
 ## Heart/Lives Logic
