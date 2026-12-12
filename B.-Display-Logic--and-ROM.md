@@ -48,6 +48,7 @@ The rolling barrel is an 8x8 sprite stored in "barrel_side_image.v", a case stat
 <img width="356" height="97" alt="Screenshot 2026-12-12 023845" src="https://github.com/user-attachments/assets/d544dc8d-64db-49e2-882b-11e107511177" />
 
 Figure B7. Instance of a barrel in barrels.v
+
 <img width="367" height="393" alt="IMG_3325" src="https://github.com/user-attachments/assets/a4590430-702e-4a1d-9b1f-d75ec1667603" />
 
 Figure B8. Design of a barrel 
@@ -92,6 +93,7 @@ The cat is an 8x8 sprite stored in "cat_image.v", a case statement lookup table 
 <img width="290" height="94" alt="Screenshot 2026-12-12 024702" src="https://github.com/user-attachments/assets/e4b212bf-5a49-4b7d-9eb6-0ead2136dbfd" />
 
 Figure B15. Instance of cat in girders,v
+
 <img width="401" height="470" alt="IMG_3322" src="https://github.com/user-attachments/assets/7ccd0949-d98d-4a44-b5e5-f4ba0044eb46" />
 
 Figure B16. Cat Image
