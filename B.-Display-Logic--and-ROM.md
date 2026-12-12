@@ -69,7 +69,7 @@ Figure B14. Design of the heart
 
 ## Cat
 
-The cat is an 8x8 sprite stored in "cat_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. It is he goal of the game; when Mario touches it, the YOU WIN screen appears. Like Donkey Kong, it doesn't move, so it is instantiated twice in "girders.v" (Figure B.15). "cat_scan" draws it when the level is drawn after reset, and the "cat_q" repaints it when Mario walks in front of it. It sits on the very top girder at x = 52-59, y= 16-23 ("CAT_X", "CAT_Y).
+The cat is an 8x8 sprite stored in "cat_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. It is he goal of the game; when Mario touches it, the YOU WIN screen appears. Like Donkey Kong, it doesn't move, so it is instantiated twice in "girders.v" (Figure B.15). "cat_scan" draws it when the level is drawn after reset, and the "cat_q" repaints it when Mario walks in front of it. It sits on the very top girder at x = 52-59, y= 16-23 ("CAT_X", "CAT_Y").
 
 Figure B15. Instance of cat in girders,v
 
