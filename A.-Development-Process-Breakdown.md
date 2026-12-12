@@ -327,7 +327,7 @@ begin
     lives <= lives - 2'd1;
     respawn <= 1'b1;
     bx <= START_X;
-    by <= START_Y;
+    by <= START_Y;* 
 end
 
 
@@ -337,7 +337,22 @@ upload video?/picture?/code?
 
 One of the biggest challenges in this project was getting all of the different parts of the game to work together. Mario, the barrels, girders, ladders, hammer, and the hearts all use the same screen and memory, so the timing and order of drawing were important.
 
+Some of the main areas that required testing and debugging included:
+* Collision detection: Making sure Mario could walk on platforms, climb ladders, jump, and land correctly
+* Barrel Movement: Making sure barrels followed the girders, used ladders, and interacted correctly with Mario
+* Screen drawing: Making sure Mario, the barrels, and the hammer were erased and redrawn in the correct order without leaving pixels behind
+* Score and lives: Making sure points were only added when Mario jumped over or smashed a barrel,  and that losing a life correctly reset Mario's position
+* Game ending: Making sure the correct screen appeared when Mario reached the cat or ran out of lives
+
+The main FSM helped organize these operations by giving each part of the game its own state. The modules also had to take turns using the memory write and lookup connections so they would not interfere with each other. 
+
+
+
 ## Final Project/Conclusion 
+
+The final project was a working Donkey Kong style game created using Verilog on the FPGA. The game included Mario movement, jumping, climbing ladders, moving barrels, a hammer, a scoring system, and three lives. 
+
+T
 Link the final demo/ picture  
 
 
