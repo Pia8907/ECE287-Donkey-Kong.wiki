@@ -97,7 +97,7 @@ The picture is 19,200 pixels, too big for a case statement, so it is stored in a
 
 The ROM answers one clock late, so each clock writes the pixel that was asked for the clock before "waddr - 1". When all pixels are copied, the FSM moves to END_HOLD and keeps the screen up. 
 
-###Restarting 
+### Restarting 
 The score stays on the 7-segment displays. To play again, flip SWO down and back up. This resets "won" to 0 and restarts the game. 
 
 ## GAME OVER Screens
