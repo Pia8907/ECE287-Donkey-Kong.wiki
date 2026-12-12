@@ -247,7 +247,10 @@ Other barrels can enter this state if they land too far below Mario. They contin
 
 
 
-upload video 
+upload video
+** Score Logic 
+
+upload video
 ## Hammer Logic
 upload video 
 
