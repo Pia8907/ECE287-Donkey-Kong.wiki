@@ -89,11 +89,11 @@ The picture is 19,200 pixels, too big for a case statement, so it is stored in a
 
 ### Where it is activated 
 
-1. Reaching the cat sets "won", ERASE state. Once per frame, the game checks whether Mario is within 6 pixels of the cat. If he is, "won" is set to 1:
+1. Reaching the cat sets "won" and ERASE state. Once per frame, the game checks whether Mario is within 6 pixels of the cat. If he is, "won" is set to 1:
 
-2. The FSM goes to the end screen WAIT_FRAME state. At the start of the next frame, if "won: is 1, the main FSM goes to END_DRAW instead if continuing the game: 
+2. The FSM goes to the end screen WAIT_FRAME state. At the start of the next frame, if "won: is 1, the main FSM goes to END_DRAW instead of continuing the game: 
 
-3. The picture is copied to the screen END_DRAW state. END_DRAW copies the picture into the frame memory one pixel per clock, using "waddr" to count through all 19,200 pixels; because "won" is 1, it uses the YOU WIN colors:
+3. The picture is copied to the screen in the END_DRAW state. END_DRAW copies the picture into the frame memory one pixel per clock, using "waddr" to count through all 19,200 pixels; because "won" is 1, it uses the YOU WIN colors:
 
 The ROM answers one clock late, so each clock writes the pixel that was asked for the clock before "waddr - 1". When all pixels are copied, the FSM moves to END_HOLD and keeps the screen up. 
 
@@ -101,3 +101,23 @@ The ROM answers one clock late, so each clock writes the pixel that was asked fo
 The score stays on the 7-segment displays. To play again, flip SWO down and back up. This resets "won" to 0 and restarts the game. 
 
 ## GAME OVER Screens
+
+When Mario loses all 3 hearts, the whole screen is replaced with a full 120x160 **GAME OVER** picture, and the game stops on that screen until it is restarted with SW0.
+
+### How the picture is stored 
+
+Like the YOU WIN screen, the picture is stored in a ROM "game_over_image.v". It only uses 3 colors: red, white, and black, so each pixel is saved as a 2-bit color number in "game_over.hex". The ROM loads the file with "$readmemh" and turns each color number back into a 24-bit color. The pixels are stored in frame-memory order, already rotated for the sideways monitor. The GAME OVER ROM is instantiated in the top module "vga_driver_to_frame_buf.v" right below the YOU WIN ROM. Both share the same address counter "waddr". 
+
+### Where it is activated 
+
+1. A barrel hit takes away a heart ERASE state. When a barrel hits Mario, he loses one heart and goes back to the start: 
+2. No hearts left means game over. "game_over" is a wire that turns on as soon as lives reach 0:
+3. The FSM goes to the end screen WAIT_FRAME state. At the start of the next frame, if "game_over" is 1, the main FSM goes to END_DRAW instead of continuing the game: 
+4. The picture is copied to the screen in the END_DRAW state. END_DRAW copies the picture into the frame memory one pixel per clock; because "won" is 0, it uses the GAME OVER colors. When all 19,200 pixels are copied, the FSM moves to END_HOLD and keeps the screen up. 
+
+### Restarting 
+
+The final score stays on the 7-segment display. To play again, flip SWO down and back up. This resets "lives" to 3 and restarts the game.
+
+
+
