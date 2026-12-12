@@ -1,5 +1,9 @@
-# references, 
-# resources
+# Resources
+
+- Starter code files given by Dr. Peter Jamieson, ([drpeterjamieson.com](http://www.drpeterjamieson.com/teaching.html))
+- Donkey Kong background information from [imdb][(https://www.imdb.com/title/tt0176664/plotsummary/]
+- Drawing character designs [Piskel](https://www.piskelapp.com/p/create/sprite/)
+- Artificial Intelligence for troubleshooting [Claude](https://claude.ai/new)
 # Artificial Intelligence
 ## What we designed ourselves:
 
