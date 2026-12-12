@@ -18,7 +18,6 @@ We created many different Mario designs in Piskel. Below are the ones we were de
 
 Figure B2. First Mario character drawing 
 <img width="600" height="500" alt="IMG_2863" src="https://github.com/user-attachments/assets/3cda3dc6-9aa8-4403-807a-12b966c32b74" />
-
 Figure B3. Second Mario character drawing (Our final design) 
 
 ## Donkey Kong 
