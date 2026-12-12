@@ -2,10 +2,11 @@ To rebuild and run our Donkey Kong game, follow the steps below to open the proj
 
 **Open the project**
 1. Open Quartus Prime
-2. Select File -> Open project
+2. Select File -> Open Project
 3. Find and open the Quartus file (.qpf) for the Donkey Kong game
 
 **Check the Project Files**
+
 Make sure all of the Verilog files and other project files are included in the project. These files contain the game logic, VGA display, sprites, barrels, score, hammer, and lives.
 
 **Compile the Project**
@@ -19,6 +20,7 @@ Make sure all of the Verilog files and other project files are included in the p
 3. Open Tools -> Programmer in Quartus
 4. Select the generated .sof file
 5. Check the Program/Configure box and click Start
+
 
 **Run the Game**
 
