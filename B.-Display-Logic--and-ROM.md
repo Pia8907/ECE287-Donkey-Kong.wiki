@@ -44,19 +44,22 @@ Figure B6. Second Donkey Kong drawing (Final Design)
 ## Barrel 
 
 The rolling barrel is an 8x8 sprite stored in "barrel_side_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. It is instantiated in "barrels.v" (Figure B7). Each frame, the barrel module draws every active barrel one pixel per clock using a counter ("p", 0-63) that walks through the barrel's 8x8 box. While a barrel is rolling, the image is flipped upside down every 4 frames so it looks like it's spinning. 
+
 <img width="356" height="97" alt="Screenshot 2026-12-12 023845" src="https://github.com/user-attachments/assets/d544dc8d-64db-49e2-882b-11e107511177" />
-Figure B7. Instance of barrel in barrels.v
+
+Figure B7. Instance of a barrel in barrels.v
 <img width="367" height="393" alt="IMG_3325" src="https://github.com/user-attachments/assets/a4590430-702e-4a1d-9b1f-d75ec1667603" />
 
 Figure B8. Design of a barrel 
 
 ## Barrel Stack
 
-The barrel stack is 
-
 The barrel stack is a 16x16 sprite of 4 barrels stored in "barrel_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. It is instantiated in "barrels.v" (Figure B9). "bs_scan" draws it when the level is drawn after reset, and the "bs_q" repaints it when Mario or a barrel passes in front of it. It sits next to Donkey Kong at x= 0-15, y= 28-43 ("BS_X", "BS_Y).
 
+<img width="337" height="95" alt="Screenshot 2026-12-12 024106" src="https://github.com/user-attachments/assets/1b526316-494f-4459-8476-100c7d693a1a" />
+
 Figure B9. Instance of barrel stack in girders.v
+<img width="600" height="500" alt="IMG_2917" src="https://github.com/user-attachments/assets/7c127ab7-539a-463a-99e6-716d7bb033bc" />
 
 Figure B10. Design of a barrel stack
 
@@ -64,7 +67,10 @@ Figure B10. Design of a barrel stack
 
 The hammer is an 8x8 sprite stored in "hammer_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. It is instantiated in the top module "vga_driver_to_frame_buf.v" (Figure B11). Each frame, the main FSM erases the hammer from its last position "HAM_ERASE" and draws it at its new position "HAM_DRAW", one pixel per clock using "cnt" (0-630. When Mario swings it out in front of him, "hm_row" and "hm_col" turn the image 90 degrees so the hammer's head points the way he's facing. 
 
+<img width="307" height="90" alt="Screenshot 2026-12-12 024300" src="https://github.com/user-attachments/assets/e01e2082-accf-48b0-a386-55631f21613b" />
+
 Figure B11. Instance of the hammer in the top module
+<img width="600" height="500" alt="IMG_3008" src="https://github.com/user-attachments/assets/f9b8f5e2-7125-49b9-8327-ec81336f031a" />
 
 Figure B12. Design of the hammer
 
@@ -72,7 +78,10 @@ Figure B12. Design of the hammer
 
 The heart is an 8x8 sprite stored in "heart_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. It is instantiated once in the top module "vga_driver_to_frame_buf.v" (Figure B13) and used for all 3 hearts. Each frame, the "HEARTS" state redraws the 3 heart spots at the top right of the screen using a counter (`hcnt`, 0–191). Each heart that Mario still has is drawn, and each lost heart is drawn as background. 
 
+<img width="263" height="91" alt="Screenshot 2026-12-12 024531" src="https://github.com/user-attachments/assets/634dc48f-0410-4cb5-a8eb-ab1db3baab98" />
+
 Figure B13. Instance of the heart in the top module
+<img width="600" height="500" alt="IMG_3004" src="https://github.com/user-attachments/assets/86e737a6-0232-4948-a33b-27b726793eaf" />
 
 Figure B14. Design of the heart
 
@@ -80,7 +89,10 @@ Figure B14. Design of the heart
 
 The cat is an 8x8 sprite stored in "cat_image.v", a case statement lookup table that returns each pixel's color and whether it's see-through. It is he goal of the game; when Mario touches it, the YOU WIN screen appears. Like Donkey Kong, it doesn't move, so it is instantiated twice in "girders.v" (Figure B.15). "cat_scan" draws it when the level is drawn after reset, and the "cat_q" repaints it when Mario walks in front of it. It sits on the very top girder at x = 52-59, y= 16-23 ("CAT_X", "CAT_Y").
 
+<img width="290" height="94" alt="Screenshot 2026-12-12 024702" src="https://github.com/user-attachments/assets/e4b212bf-5a49-4b7d-9eb6-0ead2136dbfd" />
+
 Figure B15. Instance of cat in girders,v
+<img width="401" height="470" alt="IMG_3322" src="https://github.com/user-attachments/assets/7ccd0949-d98d-4a44-b5e5-f4ba0044eb46" />
 
 Figure B16. Cat Image
 
@@ -98,7 +110,7 @@ The picture is 19,200 pixels, too big for a case statement, so it is stored in a
 
 ### Where it is activated 
 
-1. Reaching the cat sets "won" and ERASE state. Once per frame, the game checks whether Mario is within 6 pixels of the cat. If he is, "won" is set to 1:
+1. Reaching the cat sets "won" and the ERASE state. Once per frame, the game checks whether Mario is within 6 pixels of the cat. If he is, "won" is set to 1:
 
 2. The FSM goes to the end screen WAIT_FRAME state. At the start of the next frame, if "won: is 1, the main FSM goes to END_DRAW instead of continuing the game: 
 
