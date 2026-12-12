@@ -13,6 +13,7 @@ Mario is an 8x8 sprite stored in "mario_sprite.v", a case statement lookup table
 Figure B1. Instance of Mario in the top module
 
 We created many different Mario designs in Piskel. Below are the ones we were deciding between when creating our official Mario character:
+
 <img width="600" height="500" alt="IMG_2853" src="https://github.com/user-attachments/assets/cfe180fb-bcec-4078-9134-ffd584c1a183" />
 
 Figure B2. First Mario character drawing 
