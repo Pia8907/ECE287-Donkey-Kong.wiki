@@ -4,7 +4,7 @@ Welcome to a breakdown of a Donkey Kong Final Project for ECE 287: Digital Syste
 
 Donkey Kong is a classic arcade game released by Nintendo in 1981. The player controls Mario (originally called Jumpman), who climbs a construction site of steel girders to rescue Pauline from Donkey Kong at the top of the screen, while Donkey Kong throws barrels down at him. The main core game elements are:
 
-1. ** Platform and Ladder Movement: ** Mario walks left and right along sloped girders (6), jumps, and climbs ladders. The only way up to the next girder is going up the ladder.
+1. **Platform and Ladder Movement:** Mario walks left and right along sloped girders (6), jumps, and climbs ladders. The only way up to the next girder is going up the ladder.
 2. **Player's Goal:** Mario starts at the bottom of the screen and works his way to the very top to save his cat from Donkey Kong.
 3. **Obstacles:** Barrels roll down the girders, fall off the edges, and sometimes roll down ladders. Mario coming into contact with a barrel will make him lose a life.
 4. **Hammer Power-Up:** Grabbing the hammer lets Mario smash barrels for a short time (7 seconds), but he can't jump or climb while holding it. 
