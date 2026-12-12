@@ -23,10 +23,13 @@ Figure B3. Second Mario character drawing (Our final design)
 
 ## Donkey Kong 
 upload darwing image 
+## Barrel 
+## Barrel Stack
 ## Hammer
 Upload drawing image 
 ## Hearts
 Upload drawing image 
+## Cat
 
 # ROM Usage 
 
