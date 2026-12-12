@@ -1,6 +1,6 @@
 # Images used for each Game Element 
 
-All of the images were drawn as pixel art in Piskel at their real size, 8x8 or 16x16 pixels, exported as PNG files, and then turned into Verilog with a Python script. The script reads each pixel and writes a module with a case statement that returns the pixel's 24-bit color. Background pixels transparent, white, or black, depending on the image are marked see-through, so the girders and ladders show around the sprite. We used Claude to help us make the modules with that case statement that had the 24-bit color after we drew each image. 
+All of the images were drawn as pixel art in Piskel at their real size, 8x8 or 16x16 pixels, exported as PNG files, and then turned into Verilog with a Python script. The script reads each pixel and writes a module with a case statement that returns the pixel's 24-bit color. Background pixels transparent, white, or black, depending on the image are marked see-through, so the girders and ladders show around the sprite. 
 
 ## Mario 
 
