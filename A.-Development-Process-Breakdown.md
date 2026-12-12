@@ -63,6 +63,7 @@ The LEDs were helpful during testing because they allowed us to see Mario's hori
 // LEDR9 = a barrel is touching Mario, LEDR7..0 = Mario's x
 assign LEDR = {barrel_hit, 1'b0, bx};
 
+[Mario Moving/LEDs Video] https://youtube.com/shorts/r979piO7Nz0
 
 ## Girders/Ladders Logic 
 
