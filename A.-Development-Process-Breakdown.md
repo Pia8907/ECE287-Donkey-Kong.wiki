@@ -2,7 +2,7 @@ Welcome to a breakdown of a Donkey Kong Final Project ECE 287: Digital Systems D
 
 ## What is Donkey Kong (Game Overview) 
 
-<img width="1500" height="900" alt="Screenshot 2026-12-07 at 8 23 54 PM" src="https://github.com/user-attachments/assets/5f029f81-4cbb-4c34-8318-e63a78f61992" />
+<img width="1500" height="800" alt="Screenshot 2026-12-07 at 8 23 54 PM" src="https://github.com/user-attachments/assets/5f029f81-4cbb-4c34-8318-e63a78f61992" />
 
 
 ## Mario File 
