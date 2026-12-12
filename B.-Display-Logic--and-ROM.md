@@ -121,11 +121,13 @@ Figure B17. Instance in top module
 <img width="551" height="65" alt="Screenshot 2026-12-12 030214" src="https://github.com/user-attachments/assets/72efd407-d0e4-4b74-a1a5-dc9818d94360" />
 
 Figure B18. Win check in the ERASE state
+
 2. The FSM goes to the end screen WAIT_FRAME state. At the start of the next frame, if "won: is 1, the main FSM goes to END_DRAW instead of continuing the game: 
 
 <img width="372" height="59" alt="Screenshot 2026-12-12 030346" src="https://github.com/user-attachments/assets/368f47e3-4f1b-4615-8cf7-002cd38412a3" />
 
 Figure B19. Switching to the end screen in WAIT_FRAME
+
 3. The picture is copied to the screen in the END_DRAW state. END_DRAW copies the picture into the frame memory one pixel per clock, using "waddr" to count through all 19,200 pixels; because "won" is 1, it uses the YOU WIN colors:
 
 <img width="407" height="19" alt="Screenshot 2026-12-12 030443" src="https://github.com/user-attachments/assets/7b4af870-a8fd-4f25-bd98-d3b762889082" />
@@ -146,16 +148,37 @@ When Mario loses all 3 hearts, the whole screen is replaced with a full 120x160 
 
 Like the YOU WIN screen, the picture is stored in a ROM "game_over_image.v". It only uses 3 colors: red, white, and black, so each pixel is saved as a 2-bit color number in "game_over.hex". The ROM loads the file with "$readmemh" and turns each color number back into a 24-bit color. The pixels are stored in frame-memory order, already rotated for the sideways monitor. The GAME OVER ROM is instantiated in the top module "vga_driver_to_frame_buf.v" right below the YOU WIN ROM. Both share the same address counter "waddr". 
 
+<img width="347" height="85" alt="Screenshot 2026-12-12 031503" src="https://github.com/user-attachments/assets/47fed3ae-575e-4fb2-90a7-483ce1e3a637" />
+
+Figure B21. Instance of the GAME OVER screen in the top module 
+
 ### Where it is activated 
 
 1. A barrel hit takes away a heart ERASE state. When a barrel hits Mario, he loses one heart and goes back to the start: 
+
+<img width="301" height="70" alt="Screenshot 2026-12-12 031738" src="https://github.com/user-attachments/assets/fb3594c0-6104-46e2-abcb-889eaecc7a12" />
+
+Figure B22. Losing a heart in the ERASE state 
+
 2. No hearts left means game over. "game_over" is a wire that turns on as soon as lives reach 0:
+
+<img width="355" height="14" alt="Screenshot 2026-12-12 031909" src="https://github.com/user-attachments/assets/d3aa18e2-0af7-4fe3-8713-ac014703f628" />
+
+Figure B23. Game over condition
+
 3. The FSM goes to the end screen WAIT_FRAME state. At the start of the next frame, if "game_over" is 1, the main FSM goes to END_DRAW instead of continuing the game: 
+
+<img width="366" height="17" alt="Screenshot 2026-12-12 032057" src="https://github.com/user-attachments/assets/ab0f0d57-c16c-4928-a3ef-b455dcc0fbe1" />
+
+Figure B24. Switching to the end screen in WAIT_FRAME
 4. The picture is copied to the screen in the END_DRAW state. END_DRAW copies the picture into the frame memory one pixel per clock; because "won" is 0, it uses the GAME OVER colors. When all 19,200 pixels are copied, the FSM moves to END_HOLD and keeps the screen up. 
 
+<img width="416" height="17" alt="Screenshot 2026-12-12 032202" src="https://github.com/user-attachments/assets/75d64d40-6417-4c84-be97-26b87bbfc88f" />
+
+Figure B25. Choosing the GAME OVER picture in END_DRAW
 ### Restarting 
 
 The final score stays on the 7-segment display. To play again, flip SWO down and back up. This resets "lives" to 3 and restarts the game.
 
-
+[GAME OVER Screen Video](https://youtube.com/shorts/pn4elRCAEhQ?si=tK3frwA1zaLPs_S4)
 
