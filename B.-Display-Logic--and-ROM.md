@@ -28,11 +28,16 @@ Donkey Kong is a 16x16 sprite stored in "donkey_kong_image.v", a case statement 
 1. **dk_scan:** Used when the level is drawn after reset, to paint Donkey Kong into the frame along with the girders and ladders. 
 2. **dk_q:** Used to repaint Donkey Kong whenever Mario or a barrel passes in front of him and is erased, so no hole is behind 
 <img width="419" height="94" alt="Screenshot 2026-12-12 023019" src="https://github.com/user-attachments/assets/b88bd0bf-b4e2-470a-8ee1-45af0cff44c7" />
+
 Figure B4. Instance of Donkey Kong in girders.v
 We created many different Donkey Kong designs in Piskel. Below are the ones we were deciding between when creating our official Donkey Kong character:
+
 <img width="600" height="500" alt="IMG_2911" src="https://github.com/user-attachments/assets/da6ce134-6240-45d7-a9ab-e428ed3172e3" />
+
 Figure B5. First Donkey Kong drawing
+
 <img width="600" height="500"" alt="IMG_2914" src="https://github.com/user-attachments/assets/3a41897a-e232-423d-b0fb-d3db6ec7499c" />
+
 Figure B6. Second Donkey Kong drawing (Final Design) 
 
 ## Barrel 
