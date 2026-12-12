@@ -9,3 +9,9 @@
 ## What Claude helped with:
 
 - We used Claude to help us make the modules with that case statement that had the 24-bit color after we drew each image. 
+- Debugging compile errors
+- Helping in figuring out barrel logic and Mario jump
+- Helping modifying Verilog modules
+- Helping in planning out how our modules connect together
+- Helped making Game over and You win modules and implementation  
+
