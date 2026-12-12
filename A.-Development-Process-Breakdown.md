@@ -11,7 +11,7 @@ Donkey Kong is a classic arcade game released by Nintendo in 1981. The player co
 5. **Score System:** Mario earns points for jumping over barrels (+10) and smashing them (+100). Points show up on the 7-segment display. 
 6. **Final Conditions:** The level is won when Mario reaches his cat, and the game-over end screen appears when Mario runs out of his three lives.   
 
-** Finite State Machine
+**Finite State Machine**
 
 The whole game is controlled by a "Main FSM" in the top module of the "vga_driver_to_frame_buf.v". It runs every frame, about 60 times a second, during the short clank time after the monitor finishes drawing the screen. Every frame follows the same steps:
 
